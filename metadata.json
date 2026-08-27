@@ -1,0 +1,6 @@
+{
+  "name": "FitTrack",
+  "description": "High-performance athletic OS with liquid glass UI, AI coaching, real-time analytics, OAuth2/MFA security, live workouts, nutrition and audit logging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

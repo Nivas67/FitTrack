@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0d150e;
+    --text-primary: #dbe5d8;
+    --accent-green: #39ff88;
+    --accent-cyan: #00e3fd;
+    --accent-gold: #ffdc84;
+    --surface-glass: rgba(255, 255, 255, 0.08);
+    --surface-glass-active: rgba(255, 255, 255, 0.12);
+    --border-glass: rgba(255, 255, 255, 0.12);
+    --border-glass-active: rgba(255, 255, 255, 0.22);
+  }
+
+  .light {
+    --bg-primary: #f2f7f3;
+    --text-primary: #121c13;
+    --accent-green: #00b355;
+    --accent-cyan: #009cb3;
+    --accent-gold: #b38500;
+    --surface-glass: rgba(255, 255, 255, 0.75);
+    --surface-glass-active: rgba(255, 255, 255, 0.95);
+    --border-glass: rgba(0, 40, 15, 0.12);
+    --border-glass-active: rgba(0, 179, 85, 0.4);
+  }
+}
+
+/* Glassmorphic Surfaces */
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0.5px 0.5px 0px rgba(255, 255, 255, 0.15);
+}
+
+.light .glass-panel {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 40, 15, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 30, 10, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.glass-panel-active {
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(57, 255, 136, 0.4);
+  box-shadow: inset 0.5px 0.5px 0px rgba(255, 255, 255, 0.25), 0 0 20px rgba(57, 255, 136, 0.15);
+}
+
+.light .glass-panel-active {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #00b355;
+  box-shadow: 0 8px 32px 0 rgba(0, 179, 85, 0.12);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0.5px 0.5px 0 rgba(255, 255, 255, 0.15), 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.light .glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 40, 15, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.2s ease;
+}
+
+.light .glass-input {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(0, 40, 15, 0.15);
+  color: #121c13;
+}
+
+.glass-input:focus-within {
+  border-color: rgba(57, 255, 136, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.light .glass-input:focus-within {
+  border-color: #00b355;
+  background: #ffffff;
+}
+
+/* Glowing text and effects */
+.glow-green {
+  text-shadow: 0 0 14px rgba(57, 255, 136, 0.5);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 14px rgba(0, 227, 253, 0.5);
+}
+
+/* Material Symbols configuration */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Progress ring drawing animation */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Custom scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 16px), 16px);
+}
